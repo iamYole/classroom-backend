@@ -1,7 +1,7 @@
 import { and, desc, eq, getTableColumns, ilike, or, sql } from "drizzle-orm";
 import express from "express";
 import { departments, subjects } from "../db/schema";
-import { db } from "../db";
+import { db } from "../db/index.js";
 
 const router = express.Router();
 
@@ -9,8 +9,11 @@ const router = express.Router();
 router.get("/", async (req, res) => {
   try {
     const { search, department, page = 1, limit = 10 } = req.query;
-    const currentPage = Math.max(1, +page);
-    const limitPerPage = Math.max(1, +limit);
+    // const currentPage = Math.max(1, +page);
+    const currentPage = Math.max(1, Math.trunc(Number(page)) || 1);
+
+    // sets a min and max value
+    const limitPerPage = Math.min(Math.max(1, Math.trunc(Number(limit)) || 10), 50);
     const offSet = (currentPage - 1) * limitPerPage;
     const filterConditions = [];
 
@@ -43,7 +46,7 @@ router.get("/", async (req, res) => {
       .from(subjects)
       .leftJoin(departments, eq(subjects.departmentsId, departments.id))
       .where(whereClause)
-      .orderBy(desc(subjects.createdAt))
+      .orderBy(desc(subjects.createdAt), desc(subjects.id))
       .limit(limitPerPage)
       .offset(offSet);
 
