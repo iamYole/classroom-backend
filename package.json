@@ -20,6 +20,7 @@
     "@arcjet/node": "^1.17.0",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.11",
+    "better-auth": "^1.7.30",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "drizzle-orm": "^0.45.4",
